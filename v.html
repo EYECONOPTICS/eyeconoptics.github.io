@@ -34,6 +34,38 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
 .wa svg{flex:0 0 auto;width:40px;height:40px}.wa p{margin:0;flex:1 1 220px;line-height:1.8;font-weight:600}
 .wa a{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#25D366;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
 .msg{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--mut)}
+
+.rate .r-q{font-size:1.08rem;font-weight:700;margin:4px 0 0;color:var(--ink)}
+.rate .r-hint{font-size:.9rem;color:var(--mut)}
+.r-ta label{display:block;text-align:right;font-weight:700;margin:0 0 6px;color:var(--ink)}
+.r-ta textarea{width:100%;min-height:104px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:1rem;background:var(--bg);color:var(--ink);resize:vertical}
+.r-ta textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px #026BB222}
+.r-cnt{text-align:left;direction:ltr;font-size:.78rem;color:var(--mut);margin-top:4px}
+.r-send{width:100%;justify-content:center;padding:15px 16px;font-size:1.05rem;border-radius:12px}
+.c1{--rc:#D64545}.c2{--rc:#E8793A}.c3{--rc:#D9A400}.c4{--rc:#5FA334}.c5{--rc:#1F9254}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.92rem;cursor:pointer}
+.chip.on{border-color:var(--pri);background:#026BB214;color:var(--pri);font-weight:700}
+.chip.on::before{content:"✓ "}
+
+.c-prog{display:flex;align-items:center;gap:8px;justify-content:center;font-size:.82rem;color:var(--mut);font-weight:600}
+.c-prog i{width:28px;height:6px;border-radius:3px;background:var(--line)}.c-prog i.on{background:var(--pri)}
+.c-list{display:grid;gap:8px}
+.c-list button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;text-align:right;cursor:pointer;transition:all .15s}
+.c-list button:hover,.c-list button:focus-visible{border-color:var(--rc);outline:none}
+.c-list button.on{border-color:var(--rc);background:color-mix(in srgb,var(--rc) 14%,var(--surface))}
+.c-list .f{font-size:1.9rem;line-height:1}
+.c-list .t{display:grid;min-width:0}.c-list .t b{font-size:1.05rem;color:var(--rc)}.c-list .t small{color:var(--mut);font-size:.8rem}
+.c-list .st{direction:ltr;font-size:1.05rem;letter-spacing:1px;color:#F2A900;white-space:nowrap}.c-list .st i{font-style:normal;color:var(--line)}
+.c-sum{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:14px;border-radius:16px;border:2px solid var(--rc);background:color-mix(in srgb,var(--rc) 10%,var(--surface));text-align:right}
+.c-sum .f{font-size:2.4rem;line-height:1}.c-sum .st{direction:ltr;font-size:1.35rem;letter-spacing:2px;color:#F2A900;text-align:right}.c-sum .st i{font-style:normal;color:var(--line)}
+.c-sum b{color:var(--rc);font-size:1.1rem}
+.c-chg{border:0;background:none;color:var(--pri);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px}
+.c-nudge{background:#F2A90018;border:1px solid #F2A90055;border-radius:12px;padding:12px;display:grid;gap:10px;font-weight:600}
+.c-nudge .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.c-step{display:grid;gap:14px;animation:cIn .25s ease}
+@keyframes cIn{from{opacity:0;transform:translateX(-12px)}}
+@media (prefers-reduced-motion:reduce){.c-step{animation:none}.c-list button{transition:none}}
 </style>
 </head>
 <body>
@@ -45,10 +77,22 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
     <p style="color:var(--ink);line-height:1.9">تشرفنا بزيارتك لعيادتنا، نتمنى أن نكون قد استطعنا تقديم الخدمة التي تليق بحضرتك. نود أن نطلب منك بكل لطف أن تقيّم تجربتك معنا، وذلك لسياسة ضمان الجودة التي نتبعها.</p>
     <p>سوف تظهر لك الفاتورة والمرفقات الأخرى كافة بعد أن تنهي التقييم.</p>
     <p style="font-weight:600;color:var(--pri)">شكراً لتعاونك وتفهمك.</p>
-    <div class="stars" id="st" role="radiogroup" aria-label="التقييم"><button type="button" data-v="1" aria-label="1">★</button><button type="button" data-v="2" aria-label="2">★</button><button type="button" data-v="3" aria-label="3">★</button><button type="button" data-v="4" aria-label="4">★</button><button type="button" data-v="5" aria-label="5">★</button></div>
-    <div class="lbl" id="sl"></div>
-    <textarea id="tx" maxlength="1500" placeholder="اكتب رأيك أو ملاحظتك عن الزيارة (اختياري)"></textarea>
-    <div><button type="button" class="btn primary" id="go" disabled>إرسال التقييم وعرض الملف</button></div>
+
+    <div class="c-step" id="c1">
+      <div class="c-prog"><i class="on"></i><i></i><span>الخطوة ١ من ٢</span></div>
+      <p class="r-q">كيف كانت تجربتك معنا؟</p>
+      <p class="r-hint">اضغط على العبارة التي تصف زيارتك</p>
+      <div class="c-list" id="cList" role="radiogroup" aria-label="التقييم"><button type="button" role="radio" aria-checked="false" class="c5" data-v="5"><span class="f">😍</span><span class="t"><b>ممتازة</b><small>كل شيء كان رائعاً</small></span><span class="st" aria-hidden="true">★★★★★<i></i></span></button><button type="button" role="radio" aria-checked="false" class="c4" data-v="4"><span class="f">😊</span><span class="t"><b>جيدة جداً</b><small>راضٍ جداً مع ملاحظات بسيطة</small></span><span class="st" aria-hidden="true">★★★★<i>★</i></span></button><button type="button" role="radio" aria-checked="false" class="c3" data-v="3"><span class="f">🙂</span><span class="t"><b>جيدة</b><small>خدمة جيدة بشكل عام</small></span><span class="st" aria-hidden="true">★★★<i>★★</i></span></button><button type="button" role="radio" aria-checked="false" class="c2" data-v="2"><span class="f">😕</span><span class="t"><b>مقبولة</b><small>كانت هناك بعض المشاكل</small></span><span class="st" aria-hidden="true">★★<i>★★★</i></span></button><button type="button" role="radio" aria-checked="false" class="c1" data-v="1"><span class="f">😞</span><span class="t"><b>سيئة</b><small>لم أكن راضياً عن الخدمة</small></span><span class="st" aria-hidden="true">★<i>★★★★</i></span></button></div>
+    </div>
+    <div class="c-step" id="c2" hidden>
+      <div class="c-prog"><i class="on"></i><i class="on"></i><span>الخطوة ٢ من ٢</span></div>
+      <div class="c-sum" id="cSum"><span class="f" id="cF"></span><div><div class="st" id="cSt"></div><b id="cLb"></b></div><button type="button" class="c-chg" id="cChg">تغيير</button></div>
+      <p class="r-q" id="cQ"></p>
+      <div class="chips" id="cCh"></div>
+      <div class="r-ta"><label for="tx" id="cTl">اكتب لنا بضع كلمات عن تجربتك</label><textarea id="tx" maxlength="1500"></textarea><div class="r-cnt" id="cCn">0 / 1500</div></div>
+      <div class="c-nudge" id="cNg" hidden>كلمة واحدة منك تساعدنا كثيراً على تحسين خدمتنا 🙏<div class="row"><button type="button" class="btn primary" id="cWr">أكتب كلمة</button><button type="button" class="btn" id="cSk">إرسال بدون تعليق</button></div></div>
+      <button type="button" class="btn primary r-send" id="go">إرسال التقييم وعرض الملف</button>
+    </div>
   </section>
   <div class="thx" id="ty" hidden>شكراً لتقييمك 🌟</div>
   <div class="msg" id="m">جارٍ تحميل الملف…</div>
@@ -68,12 +112,27 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
      var K='eyecon_rated_'+q,done=0;try{done=localStorage.getItem(K)}catch(_){}
      /* already rated on this phone but the rating did not reach the shop: send it again quietly and open the file directly */
      if(d.rate&&done){try{var o=JSON.parse(done);fetch(window.EYECON_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'pubRate',args:[q,o.v,o.t||'']})}).catch(function(){})}catch(_){}return show(d)}
-     if(d.rate){$('m').hidden=true;$('rt').hidden=false;var v=0,L=['','سيئة','مقبولة','جيدة','جيدة جداً','ممتازة'],bs=[].slice.call($('st').querySelectorAll('button'));
-       bs.forEach(function(b){b.onclick=function(){v=+b.dataset.v;bs.forEach(function(x){x.classList.toggle('on',+x.dataset.v<=v);x.setAttribute('aria-checked',+x.dataset.v===v)});$('sl').textContent=L[v];$('go').disabled=false}});
-       $('go').onclick=function(){if(!v)return;$('go').disabled=true;$('go').textContent='جارٍ الإرسال…';try{localStorage.setItem(K,JSON.stringify({v:v,t:$('tx').value}))}catch(_){}
-         fetch(window.EYECON_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'pubRate',args:[q,v,$('tx').value]})}).then(function(r){return r.json()}).catch(function(){return null})
-          .then(function(){$('rt').hidden=true;$('ty').hidden=false;show(d)})};return}
+     if(d.rate){$('m').hidden=true;$('rt').hidden=false;
+       rateInit(function(v,t,btn){btn.disabled=true;btn.textContent='جارٍ الإرسال…';try{localStorage.setItem(K,JSON.stringify({v:v,t:t}))}catch(_){}
+         fetch(window.EYECON_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'pubRate',args:[q,v,t]})}).then(function(r){return r.json()}).catch(function(){return null})
+          .then(function(){$('rt').hidden=true;$('ty').hidden=false;show(d);window.scrollTo(0,0)})});return}
      show(d)}).catch(fail);
+
+function rateInit(send){var v=0,L=['','سيئة','مقبولة','جيدة','جيدة جداً','ممتازة'],F=['','😞','😕','🙂','😊','😍'],$=function(i){return document.getElementById(i)},bs=[].slice.call($('cList').querySelectorAll('button')),
+ POS=['تعامل الموظفين','دقة الفحص','جودة النظارة','سرعة التسليم','الأسعار','نظافة المكان'],NEG=['التعامل','وقت الانتظار','جودة النظارة','تأخر التسليم','الأسعار','شرح الطبيب'],sel=[],nudged=0;
+ function st(n){return '★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i>'}
+ function step2(){var good=v>=4;$('cSum').className='c-sum c'+v;$('cF').textContent=F[v];$('cSt').innerHTML=st(v);$('cLb').textContent=L[v]+' · '+v+' من 5 نجوم';
+  $('cQ').textContent=good?'رائع! ما الذي أعجبك أكثر؟':v==3?'شكراً لك. ما الذي كان يمكن أن يكون أفضل؟':'نأسف لذلك. ما الذي لم يعجبك؟';
+  $('tx').placeholder=good?'مثلاً: الفحص كان دقيقاً والتعامل راقٍ…':'أخبرنا بما حدث حتى نصلحه…';sel=[];$('cCh').innerHTML='';
+  (good?POS:NEG).forEach(function(t){var c=document.createElement('button');c.type='button';c.className='chip';c.textContent=t;c.onclick=function(){var k=sel.indexOf(t);k<0?sel.push(t):sel.splice(k,1);c.classList.toggle('on',k<0)};$('cCh').appendChild(c)});
+  $('c1').hidden=true;$('c2').hidden=false;window.scrollTo&&$('rt').scrollIntoView({behavior:'smooth',block:'start'})}
+ bs.forEach(function(b){b.onclick=function(){v=+b.dataset.v;bs.forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});setTimeout(step2,220)}});
+ $('cChg').onclick=function(){$('c2').hidden=true;$('c1').hidden=false;$('cNg').hidden=true};
+ $('tx').oninput=function(){$('cCn').textContent=this.value.length+' / 1500';if(this.value.trim())$('cNg').hidden=true};
+ function go(btn){var t=$('tx').value.trim();if(sel.length)t=(v>=4?'أعجبني: ':'يحتاج تحسين: ')+sel.join('، ')+(t?'\n'+t:'');send(v,t,btn)}
+ $('go').onclick=function(){if(!v)return;if(!$('tx').value.trim()&&!sel.length&&!nudged){nudged=1;$('cNg').hidden=false;$('go').hidden=true;return}go(this)};
+ $('cWr').onclick=function(){$('cNg').hidden=true;$('go').hidden=false;$('tx').focus()};
+ $('cSk').onclick=function(){$('cNg').hidden=true;$('go').hidden=false;go($('go'))}}
   function show(d){
      var bin=atob(d.pdf),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
      var url=URL.createObjectURL(new Blob([u8],{type:'application/pdf'}));$('dl').href=url;$('dl').setAttribute('download',d.name||'document.pdf');$('op').href=url;$('b').hidden=false;
