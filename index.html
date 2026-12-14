@@ -397,15 +397,21 @@ function sync(manual){if(syncing)return;if(!tok){if(me&&PW)reauth();else if(me)s
 var PW='',reauthing=false;
 function reauth(){if(reauthing)return;if(!PW||!me){tok='';try{localStorage.removeItem(K)}catch(_){}pill('ok');showLogin(true);return}reauthing=true;
   call('login',me.username,PW).then(function(r){r=J(r);tok=r.token;me=r.user;window.__gas.me=me;try{localStorage.setItem(K,tok)}catch(_){}credSave(me.username,PW,me,tok);reauthing=false;online=true;fails=0;load().catch(function(){});flush()},
-   function(e){reauthing=false;if(/login/.test(e.message)){PW='';tok='';try{localStorage.removeItem(K)}catch(_){}pill('ok');showLogin(true)}else{online=false;pill('off')}})}
+   function(e){reauthing=false;if(/login/.test(e.message)){remDrop(me&&me.username);PW='';tok='';try{localStorage.removeItem(K)}catch(_){}pill('ok');showLogin(true)}else{online=false;pill('off')}})}
 /* offline sign-in: a salted PBKDF2 check of the password, kept on this device for each user who signed in here with internet at least once */
 var CK='eyecon_offcred';function creds(){try{return JSON.parse(localStorage.getItem(CK)||'{}')||{}}catch(e){return {}}}
 function pbk(pw,salt){if(!(window.crypto&&crypto.subtle))return Promise.reject(new Error('nocrypto'));var te=new TextEncoder();return crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveBits']).then(function(k){return crypto.subtle.deriveBits({name:'PBKDF2',salt:te.encode(salt),iterations:120000,hash:'SHA-256'},k,256)}).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}
-function credSave(u,pw,m,t){var salt=rid();pbk(pw,salt).then(function(h){var c=creds();c[u]={s:salt,h:h,me:m,at:Date.now()};try{localStorage.setItem(CK,JSON.stringify(c))}catch(e){}}).catch(function(){})}
-function credDrop(u){var c=creds();if(c[u]){delete c[u];try{localStorage.setItem(CK,JSON.stringify(c))}catch(e){}}}
+function credSave(u,pw,m,t){remSave(u,pw);var salt=rid();pbk(pw,salt).then(function(h){var c=creds();c[u]={s:salt,h:h,me:m,at:Date.now()};try{localStorage.setItem(CK,JSON.stringify(c))}catch(e){}}).catch(function(){})}
+function credDrop(u){remDrop(u);var c=creds();if(c[u]){delete c[u];try{localStorage.setItem(CK,JSON.stringify(c))}catch(e){}}}
+/* v140 stay signed in: the password is kept on this device, encrypted with a non-extractable AES-GCM key (IndexedDB), only to sign in again silently when the server session ends (12h) or is reset; it is removed on manual sign-out or when the password stops working */
+function remKey(){return kvGet('remkey').then(function(k){if(k)return k;if(!(window.crypto&&crypto.subtle))throw new Error('nocrypto');return crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']).then(function(k){return kvPut('remkey',k).then(function(){return k})})})}
+function remSave(u,pw){if(!u||!pw)return;remKey().then(function(k){var iv=crypto.getRandomValues(new Uint8Array(12));return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(pw)).then(function(c){return kvPut('rem:'+u,{iv:iv,c:c,at:Date.now()})})}).catch(function(){})}
+function remGet(u){if(!u||!(window.crypto&&crypto.subtle))return Promise.resolve('');return kvGet('rem:'+u).then(function(o){if(!o)return '';return kvGet('remkey').then(function(k){if(!k)return '';return crypto.subtle.decrypt({name:'AES-GCM',iv:o.iv},k,o.c).then(function(b){return new TextDecoder().decode(b)})})}).catch(function(){return ''})}
+function remDrop(u){return u?kvPut('rem:'+u,null):Promise.resolve()}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}catch(_){}
 function hasCreds(){return Object.keys(creds()).length>0}
 function offLogin(u,pw){var c=creds()[u];if(!c)return Promise.reject(new Error('nooff'));return pbk(pw,c.s).then(function(h){if(h!==c.h)throw new Error('login');return cGet(u)}).then(function(cc){if(!cc||!cc.store)throw new Error('nooff');return cc})}
-function offOpen(u,pw,cc,box){PW=pw;setLastU(u);try{localStorage.setItem(K,cc.tok||'')}catch(_){}
+function offOpen(u,pw,cc,box){PW=pw;remSave(u,pw);setLastU(u);try{localStorage.setItem(K,cc.tok||'')}catch(_){}
   if(DATAU&&DATAU!==u){obSave();location.reload();return}
   tok=cc.tok||'';me=cc.me;window.__gas.me=me;DATAU=u;online=false;if(box)box.remove();
   Object.keys(cc.store).forEach(function(c){Object.keys(cc.store[c]).forEach(function(id){apply(c,id,cc.store[c][id])})});
@@ -425,7 +431,18 @@ function explain(m){m=String(m||'');return /google_login/.test(m)?L('الخاد�
   :L('خطأ من الخادم: ','Server error: ')+m}
 function connBox(msg,err){var b=document.querySelector('#gasLogin.gconn');if(!b){b=el('<div id="gasLogin" class="gconn" dir="'+(AR?'rtl':'ltr')+'"><style>'+css+'</style><form><h2>EYECON OPTICS</h2><p id="gcMsg"></p><div class="err" id="gcErr" style="white-space:pre-wrap;text-align:start"></div><button type="button" id="gcRetry" hidden>'+L('إعادة المحاولة','Retry')+'</button></form></div>');document.body.appendChild(b);b.querySelector('#gcRetry').onclick=function(){clearTimeout(autoT);b.remove();boot()}}
   b.querySelector('#gcMsg').textContent=msg;b.querySelector('#gcErr').textContent=err||'';b.querySelector('#gcRetry').hidden=!err}
+var autoAt=0;
 function showLogin(expired){var ex=document.getElementById('gasLogin');if(ex&&!ex.classList.contains('gconn'))return;
+  var au=(me&&me.username)||lastU();if(au&&Date.now()-autoAt>60000){autoAt=Date.now();remGet(au).then(function(p){if(p)autoIn(au,p,expired);else showLogin0(expired)});return}
+  showLogin0(expired)}
+function autoIn(u,p,expired){var gone=function(){var ob=document.querySelector('#gasLogin.gconn');if(ob)ob.remove()};
+  retry('login',[u,p],navigator.onLine===false?1:3).then(function(r){r=J(r);var prevU=DATAU||(me&&me.username);tok=r.token;me=r.user;PW=p;credSave(me.username,p,me,tok);try{localStorage.setItem(K,tok)}catch(_){}setLastU(me.username);gone();window.__gas.me=me;online=true;fails=0;pill('ok');if(prevU&&prevU!==me.username){obSave();location.reload();return}cSave();
+    return obRestore().then(function(){return load()}).catch(function(){online=false;pill('off')})},
+   function(e){if(/login/.test(e.message)){remDrop(u);PW='';showLogin0(expired);return}
+    if(!soft(e)){showLogin0(expired);return}
+    if(me&&me.username===u){PW=p;online=false;gone();pill('off');return}
+    offLogin(u,p).then(function(cc){gone();offOpen(u,p,cc,null)},function(){showLogin0(expired)})})}
+function showLogin0(expired){var ex=document.getElementById('gasLogin');if(ex&&!ex.classList.contains('gconn'))return;
   retry('status',[],navigator.onLine===false?1:3).catch(function(e){if(soft(e)&&hasCreds())return JSON.stringify({hasUsers:true,off:1});throw e}).then(function(r){var setup=!J(r).hasUsers,offMode=!!J(r).off;var old=document.getElementById('gasLogin');if(old)old.remove();
     var box=el('<div id="gasLogin" dir="'+(AR?'rtl':'ltr')+'"><style>'+css+'</style><form autocomplete="on"><h2>EYECON OPTICS</h2><p>'+(setup?L('أول تشغيل: أنشئ حساب المالك','First run: create the owner account'):expired?L('انتهت الجلسة، سجّل الدخول مجدداً','Session ended, please sign in again'):L('سجّل الدخول للمتابعة','Sign in to continue'))+'</p>'+
       (setup?'<label>'+L('الاسم','Name')+'<input name="nm" required></label>':'')+
@@ -450,7 +467,7 @@ window.__gas={me:null,explain:explain,
   changePassword:function(a,b){return call('changePassword',tok,a,b).then(function(x){if(me){PW=b;credSave(me.username,b,me,tok)}return x})},importBackup:function(json){return call('import',tok,json).then(Number)},archiveStatus:function(){return call('archiveStatus',tok).then(J)},archiveNow:function(){return call('archiveNow',tok)},cleanup:function(){return call('cleanup',tok).then(J)},rebuild:function(){return call('rebuild',tok).then(J)},
   get:function(c,id){return call('get',tok,c,id).then(J)},pub:function(o){return call('pubPdf',tok,JSON.stringify(o))},putDirect:function(c,id,d){return call('set',tok,c,id,JSON.stringify(d),false).then(J)},people:function(){return call('people',tok).then(J)},
   logout:function(){if(OB.length&&!confirm(L('توجد '+OB.length+' تغييرات لم تُرفع للشيت بعد. ستبقى محفوظة على هذا الجهاز وتُرفع تلقائياً عندما تسجّل الدخول مرة أخرى بنفس الحساب. هل تريد الخروج؟',OB.length+' changes are not uploaded yet. They stay saved on this device and upload when you sign in again with this account. Sign out?')))return Promise.resolve();obSave();
-var t=tok;clearTimeout(cT);return cPut({tok:'',me:me,store:store,t:Date.now()}).then(function(){tok='';me=null;PW='';try{localStorage.removeItem(K)}catch(_){}return navigator.onLine===false?0:call('logout',t)}).catch(function(){}).then(function(){location.reload()})},
+var t=tok;clearTimeout(cT);return Promise.all([remDrop(me&&me.username),cPut({tok:'',me:me,store:store,t:Date.now()})]).then(function(){tok='';me=null;PW='';try{localStorage.removeItem(K)}catch(_){}return navigator.onLine===false?0:call('logout',t)}).catch(function(){}).then(function(){location.reload()})},
   isOnline:function(){return online&&navigator.onLine!==false},pendingCount:function(){return OB.length},synced:function(){return online&&!OB.length&&!!me&&!!tok},
   credSave:function(pw){if(me)credSave(me.username,pw,me,tok)},credDrop:credDrop};
 function save(o){var b=o.data instanceof Blob?o.data:new Blob([o.data],{type:/\.pdf$/i.test(o.filename)?'application/pdf':'application/octet-stream'});var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=o.filename;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},60000);return Promise.resolve({status:'saved'})}
