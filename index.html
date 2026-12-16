@@ -299,16 +299,54 @@ tr.grp td{background:var(--soft);font-weight:600}
 #gsOv .it .t{display:grid;min-width:0;flex:1}#gsOv .it small{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #gsOv .it .e{font-size:1.15rem;width:24px;text-align:center}
 #gsOv .hint{font-size:.8rem;color:var(--muted);padding:14px 16px}
-.smS{display:grid;gap:8px}.smS h3{margin:0;font-size:.95rem;color:var(--muted);font-weight:600}
-.smK[role=button]{cursor:pointer;transition:border-color .15s}.smK[role=button]:hover,.smK[role=button]:focus-visible{border-color:var(--accent)}
-.smK.hl{border-color:var(--accent);background:var(--soft)}.smK.bad{border-color:var(--bad)}.smK.warn b{color:var(--warn)}
-.smD{display:inline-block;margin-inline-start:4px;font-weight:600}.smD.up{color:var(--good)}.smD.dn{color:var(--bad)}
-.smCh{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;height:150px;align-items:end;direction:ltr;padding-top:8px}
-.smB{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;outline:none}
-.smB i{display:block;width:70%;max-width:26px;background:var(--sky);border-radius:4px 4px 0 0;min-height:0}.smB.now i{background:var(--accent)}
-.smB span{font-size:.72rem;color:var(--muted)}.smB:hover i,.smB:focus i{background:var(--accent)}
-.smB:hover::after,.smB:focus::after{content:attr(data-tip);position:absolute;bottom:calc(100% - 4px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--surface);font-size:.75rem;padding:4px 8px;border-radius:6px;white-space:nowrap;z-index:5;pointer-events:none}
-.smB:first-child:hover::after,.smB:nth-child(2):hover::after{left:0;transform:none}.smB:nth-last-child(-n+2):hover::after{left:auto;right:0;transform:none}
+.smx{--gl:color-mix(in srgb,var(--surface) 64%,transparent);--gb:color-mix(in srgb,var(--surface) 80%,transparent);position:relative;isolation:isolate;display:grid;gap:14px;padding:18px;border-radius:24px;overflow:hidden;
+ background:radial-gradient(circle at 92% 0%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 42%),radial-gradient(circle at 0% 30%,color-mix(in srgb,#7c5cff 20%,transparent),transparent 40%),radial-gradient(circle at 60% 100%,color-mix(in srgb,var(--sky) 34%,transparent),transparent 45%),color-mix(in srgb,var(--accent) 6%,var(--bg))}
+.smG{background:var(--gl);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid var(--gb);border-radius:18px;box-shadow:0 10px 30px -16px color-mix(in srgb,var(--accent) 55%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 35%,transparent);
+ transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;animation:smIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+.smx.still .smG,.smx.still .smB i,.smx.still .smDo circle,.smx.still .smTb i,.smx.still .smTr{animation:none}
+@keyframes smIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.smG[role=button]{cursor:pointer}.smG[role=button]:hover,.smG[role=button]:focus-visible{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:0 18px 40px -18px color-mix(in srgb,var(--accent) 80%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 40%,transparent);outline:none}
+.smTopBar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.smTopBar h2{margin:0}.smSub{margin:2px 0 0;color:var(--muted);font-size:.85rem}
+.smAct{display:flex;gap:8px;flex-wrap:wrap}.smBtn{font:inherit;font-size:.85rem;padding:7px 12px;border-radius:999px;border:1px solid var(--gb);background:var(--gl);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);cursor:pointer;transition:background .25s,transform .25s}.smBtn:hover{background:var(--surface);transform:translateY(-1px)}
+.smSeg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--gl);border:1px solid var(--gb);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow-x:auto;max-width:100%;justify-self:start;scrollbar-width:none}
+.smSeg button{font:inherit;font-size:.86rem;border:0;background:none;color:var(--muted);padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .3s,color .3s,box-shadow .3s}
+.smSeg button:hover{color:var(--ink)}.smSeg button[aria-pressed=true]{background:var(--accent);color:#fff;box-shadow:0 6px 16px -6px var(--accent)}.smSeg.sm button{padding:5px 11px;font-size:.8rem}
+.smHero{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.smK{padding:14px 16px 0;display:grid;gap:4px;overflow:hidden;position:relative;min-height:122px;align-content:start}.smK>b{font-size:1.5rem;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.smK small{color:var(--muted);font-size:.8rem;padding-bottom:12px}.smK.sp small{padding-bottom:40px}
+.smK.hl{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 20%,var(--gl)),var(--gl))}.smK.neg>b{color:var(--bad)}
+.smKt{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.88rem}.smKt .smD{margin-inline-start:auto}
+.smIc{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:color-mix(in srgb,var(--accent) 14%,transparent);font-size:.95rem;flex:none;transition:transform .35s}.smG:hover .smIc{transform:rotate(-8deg) scale(1.1)}
+.smD{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px}.smD.up{color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}.smD.dn{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.smSp{position:absolute;inset:auto 0 0 0;width:100%;height:34px;opacity:.55;pointer-events:none;transition:opacity .3s}.smK:hover .smSp{opacity:.9}.smSp .l{fill:none;stroke:var(--accent);stroke-width:1.6;vector-effect:non-scaling-stroke}.smSp .a{fill:color-mix(in srgb,var(--accent) 16%,transparent)}
+.smGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.smWide{grid-column:1/-1}@media(max-width:760px){.smGrid{grid-template-columns:minmax(0,1fr)}}
+.smC{padding:14px 16px;display:grid;gap:12px;align-content:start}.smH{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.smH h3{margin:0;font-size:1rem}.smBig{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.smCh{position:relative;height:190px;margin:4px 0 22px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;direction:ltr;border-bottom:1px solid var(--line)}
+.smB{position:relative;height:100%;cursor:pointer;outline:none;border-radius:6px;transition:background .2s}.smB:hover,.smB.on{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.smB i{position:absolute;left:18%;right:18%;max-width:28px;margin:auto;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--sky),color-mix(in srgb,var(--sky) 60%,var(--accent)));transform-origin:bottom;animation:smGrow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms);transition:filter .2s,background .2s}
+.smB.neg i{background:var(--bad);opacity:.7;transform-origin:top;border-radius:2px 2px 5px 5px}.smB.now i{background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 70%,#000))}.smB:hover i,.smB.on i{filter:brightness(1.12) saturate(1.2);background:var(--accent)}
+@keyframes smGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.smB span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:.68rem;color:var(--muted)}.smB.now span{color:var(--accent);font-weight:700}
+.smAvg{position:absolute;left:0;right:0;border-top:1.5px dashed color-mix(in srgb,var(--muted) 60%,transparent);pointer-events:none;z-index:1}.smAvg span{position:absolute;right:0;top:-18px;font-size:.68rem;color:var(--muted);background:var(--gl);padding:0 6px;border-radius:6px}
+.smTip{position:absolute;top:-6px;z-index:3;min-width:150px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 88%,transparent);color:var(--surface);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 12px 28px -10px rgba(0,0,0,.45);font-size:.8rem;display:grid;gap:3px;pointer-events:none;transition:left .12s ease-out;animation:smFade .18s ease-out}
+.smTip>div{display:flex;justify-content:space-between;gap:14px}.smTip b{white-space:nowrap}.smTip>div span{opacity:.75}@keyframes smFade{from{opacity:0;transform:translateY(4px)}}
+.smMix{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}@media(max-width:420px){.smMix{grid-template-columns:1fr;justify-items:center}}
+.smDo{position:relative;width:150px;height:150px}.smDo svg{width:100%;height:100%;transform:rotate(-90deg)}.smDo circle{fill:none;stroke-width:13;transition:stroke-width .25s,opacity .25s;animation:smRing .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms);cursor:pointer}.smDo circle.bg{stroke:color-mix(in srgb,var(--line) 70%,transparent);animation:none;cursor:default}
+@keyframes smRing{from{stroke-dasharray:0 999}}
+.smMix.hov .smDo circle[data-k]:not(.on){opacity:.3}.smDo circle.on{stroke-width:17}
+.smDc{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}.smDc b{font-size:.85rem;font-variant-numeric:tabular-nums}.smDc small{color:var(--muted);font-size:.75rem}
+.smLg{display:grid;gap:4px;width:100%}.smLi{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;cursor:pointer;transition:background .2s}.smLi i{width:10px;height:10px;border-radius:3px;flex:none}.smLi span{flex:1}.smLi.on,.smLi:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}.smMix.hov .smLi:not(.on){opacity:.55}
+.smTb{display:block;height:6px;border-radius:999px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}.smTb.big{height:9px}.smTb i{display:block;height:100%;border-radius:999px;background:var(--accent);transform-origin:right;animation:smBar .9s cubic-bezier(.2,.8,.2,1) both}
+[dir=ltr] .smTb i{transform-origin:left}@keyframes smBar{from{transform:scaleX(0)}}
+.smBx{display:grid;gap:8px}.smBxR{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;font-size:.85rem;padding:4px 6px;border-radius:10px;cursor:pointer;transition:background .2s}.smBxR:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}.smBxR b{font-variant-numeric:tabular-nums}
+.smMo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.smMo>div{padding:10px;border-radius:12px;background:color-mix(in srgb,var(--surface) 50%,transparent);border:1px solid var(--gb);display:grid;gap:2px;cursor:pointer;transition:transform .25s,border-color .25s}.smMo>div:hover{transform:translateY(-2px);border-color:var(--accent)}.smMo span{font-size:.75rem;color:var(--muted)}.smMo b{font-size:.92rem;font-variant-numeric:tabular-nums}
+@media(max-width:480px){.smMo{gap:6px}.smMo>div{padding:8px}.smMo b{font-size:.8rem}.smMo span{font-size:.68rem}.smBxR{grid-template-columns:84px 1fr auto}.smHero{grid-template-columns:1fr 1fr;gap:8px}.smK{padding:12px 12px 0;min-height:112px}.smK>b{font-size:1.08rem}.smKt{font-size:.78rem;gap:6px}.smKt .smIc{width:24px;height:24px;font-size:.8rem}.smK small{font-size:.7rem}.smKt .smD{position:absolute;top:10px;left:10px}[dir=ltr] .smKt .smD{left:auto;right:10px}.smPills{grid-template-columns:1fr 1fr}}
+.smTop{display:grid;gap:10px}.smTr{display:flex;gap:10px;align-items:center;animation:smIn .5s both;animation-delay:calc(var(--i)*60ms + 300ms)}.smRk{display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:color-mix(in srgb,var(--accent) 14%,transparent);font-weight:700;font-size:.8rem;flex:none}
+.smTn{flex:1;display:grid;gap:3px;min-width:0}.smTn b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.smTn small{color:var(--muted);font-size:.75rem}
+.smPills{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.smPl{display:flex;align-items:center;gap:10px;padding:10px 12px}.smPl b{font-size:1.25rem;font-variant-numeric:tabular-nums}.smPl>span:last-child{color:var(--muted);font-size:.82rem;line-height:1.2}
+.smPl.bad b{color:var(--bad)}.smPl.warn b{color:var(--warn)}.smPl.ok b{color:var(--good)}
+.smBr{display:grid;gap:12px}.smBi{display:grid;gap:5px}.smBn{display:flex;justify-content:space-between;gap:10px}.smBn span{font-variant-numeric:tabular-nums;font-weight:600}.smBi small{color:var(--muted);font-size:.78rem}
+@media(max-width:560px){.smx{padding:12px;border-radius:18px;margin-inline:-6px}.smK>b{font-size:1.3rem}.smCh{height:160px}}
+@media(prefers-reduced-motion:reduce){.smx *{animation:none!important;transition:none!important}}
 </style>
 
 <header class="top">
@@ -1343,7 +1381,7 @@ function render0(){
   if(view==='chat'&&chatRefresh())return;
   let banner='';if(dbState==='none')banner=`<div class="banner">${t('noDb')}</div>`;else if(!canWrite)banner=`<div class="banner">${t('readOnly')}</div>`;
   const V={chat:vChat,tasks:vTasks,dash:vDash,summary:vSummary,patients:vPatients,inventory:vInventory,sales:vSales,purchases:vPurchases,expenses:vExpenses,reports:vReports,campaigns:vCampaigns,settings:vSettings}[view];
-  $('#app').innerHTML=(view==='chat'?'':banner)+V();if(view==='settings'&&$('#bkStat'))bkFill();if(view==='chat')chatMount()}
+  $('#app').innerHTML=(view==='chat'?'':banner)+V();if(view==='summary')smMount();else UI.smAnimKey=UI.smAnimP=null;if(view==='settings'&&$('#bkStat'))bkFill();if(view==='chat')chatMount()}
 const loading=c=>dbState==='loading'||(db&&!loaded[c]);
 const emptyBox=(msg,btn)=>`<div class="empty"><div>${msg}</div>${btn||''}</div>`;
 const branchCol=()=>curBranch==='all'&&multi();
@@ -1360,74 +1398,114 @@ function ratingsView(){const all=S.ratings.filter(inBranch).sort((a,b)=>num(b.at
      ${L.length?`<div class="list">${L.map(r=>`<div class="row" style="display:grid;gap:4px;align-items:start"><span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${rvStars(r.stars)} <b style="font-weight:500">${esc(r.customer||'—')}</b> <span class="muted ltr">${esc(r.date||'')}</span>${r.title?` <span class="chip">${esc(r.title)}</span>`:''}${bc?` <span class="chip">${esc(branch(bid(r)).name)}</span>`:''}</span>${r.text?`<span style="white-space:pre-wrap">${esc(r.text)}</span>`:''}<span class="seg" style="gap:6px">${r.patientId&&byId('patients',r.patientId)?`<button type="button" class="btn sm ghost" data-rp="${esc(r.patientId)}">${t('rvOpen')}</button>`:''}<button type="button" class="btn sm ghost" data-act="chShare" data-k="rating" data-id="${esc(r.id)}">💬 ${t('chShareB')}</button></span></div>`).join('')}</div>`:`<p class="note">${t('rvNone')}</p>`}`};
   openModal('⭐ '+t('rvT')+bTitle(),`<div id="rvBox">${body()}</div>`,{wide:true,onMount:f0=>{const bx=f0.querySelector('#rvBox');bx.addEventListener('click',e=>{const b=e.target.closest('[data-rf]');if(b){f=b.dataset.rf;bx.innerHTML=body();return}const sh=e.target.closest('[data-act="chShare"]');if(sh){chShare(sh.dataset.k,sh.dataset.id);return}
     const p=e.target.closest('[data-rp]');if(p){closeModal();view='patients';UI.patientId=p.dataset.rp;render();window.scrollTo(0,0)}})}})}
-/* ================= SUMMARY (v141): one compact page of the numbers that matter — today, this month, money, work in progress, last 14 days, per branch.
+/* ================= SUMMARY (v141): interactive analytics page — glass cards, period switch, animated numbers, hover chart, sales mix, cash boxes, work, branches, best sellers.
    Shown only to the owner and to the people the owner picks (until the owner picks, any account named مهيمن). Same numbers as reports/accounts, current branch filter, every branch. ================= */
 const SUM_RX=/مهيمن|muhaimin|muhaymin|mohaimen|muhaimen|mhaimen/i;
 const sumAllowed=()=>{const r=gRole();if(!r||r==='owner')return true;if(r==='doctor')return false;const m=(window.__gas&&window.__gas.me)||{},L=(SET.main||{}).sumUsers;return Array.isArray(L)?L.includes(m.username):SUM_RX.test((m.name||'')+' '+(m.username||''))};
 const tsIso=v=>{const n=num(v);return n>0?iso(new Date(n)):''};
+const SM_P=['today','w7','month','last','year'];
+let SMD=null;
+/* current and previous period for each choice, plus the chart buckets (days, or months for the year) */
+function smRanges(p){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),d=n.getDate(),D=(yy,mm,dd)=>iso(new Date(yy,mm,dd)),T=today();
+  const days=(a,b)=>{const L=[];for(let x=new Date(a+'T00:00:00');iso(x)<=b;x.setDate(x.getDate()+1))L.push({a:iso(x),b:iso(x),l:String(x.getDate()),t:iso(x)});return L};
+  if(p==='today')return{cur:[T,T],prev:[D(y,m,d-1),D(y,m,d-1)],bk:days(D(y,m,d-6),T)};
+  if(p==='w7')return{cur:[D(y,m,d-6),T],prev:[D(y,m,d-13),D(y,m,d-7)],bk:days(D(y,m,d-6),T)};
+  if(p==='last'){const a=D(y,m-1,1),b=D(y,m,0);return{cur:[a,b],prev:[D(y,m-2,1),D(y,m-1,0)],bk:days(a,b)}}
+  if(p==='year'){const bk=[];for(let k=0;k<=m;k++)bk.push({a:D(y,k,1),b:D(y,k+1,0),l:String(k+1),t:D(y,k,1).slice(0,7)});return{cur:[D(y,0,1),T],prev:[D(y-1,0,1),D(y-1,m,d)],bk}}
+  const lm=new Date(y,m,0).getDate();return{cur:[D(y,m,1),T],prev:[D(y,m-1,1),D(y,m-1,Math.min(d,lm))],bk:days(D(y,m,1),T)}}
+function smCollected(r){let v=0;S.sales.filter(inBranch).forEach(s=>payList(s).forEach(x=>{if(inR(x.date||s.date,r))v+=toIQD(x.amount,payCur(x,s),x.rate||s.rate)}));return v}
+const smDelta=(a,b,inv)=>{if(!(Math.abs(b)>0.5))return '';const p=Math.round((a-b)*100/Math.abs(b)),up=p>=0,good=inv?!up:up;return `<span class="smD ${good?'up':'dn'}">${up?'▲':'▼'} ${Math.abs(p)}%</span>`};
+const smSpark=(vals)=>{const mx=Math.max(...vals,1),mn=Math.min(...vals,0),w=100,h=28,n=vals.length;if(n<2)return '';const pts=vals.map((v,i)=>[(i*w/(n-1)).toFixed(1),(h-2-(v-mn)*(h-4)/((mx-mn)||1)).toFixed(1)]);
+  return `<svg class="smSp" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="M${pts.map(p=>p.join(',')).join(' L')} L${w},${h} L0,${h}Z" class="a"/><path d="M${pts.map(p=>p.join(',')).join(' L')}" class="l"/></svg>`};
+const SM_MIX=[['frame','#257de0'],['lens','#f47230'],['contact','#00b894'],['service','#f2a600'],['other','#ee7fac']];
 function vSummary(){
-  const now=new Date(),y=now.getFullYear(),mo=now.getMonth(),dn=now.getDate(),T=today();
-  const td=computeAcc(periodRange('today')),m=computeAcc(periodRange('month'));
-  const lmDays=new Date(y,mo,0).getDate(),lm=computeAcc([iso(new Date(y,mo-1,1)),iso(new Date(y,mo-1,Math.min(dn,lmDays)))]);
-  const delta=(a,b)=>{if(!(b>0.5))return '';const p=Math.round((a-b)*100/b);return `<span class="smD ${p>=0?'up':'dn'}">${p>=0?'▲':'▼'} ${Math.abs(p)}% ${t('smVsLast')}</span>`};
+  const P=SM_P.includes(UI.smP)?UI.smP:'month',R=smRanges(P),T=today(),met=['sales','profit','count'].includes(UI.smM)?UI.smM:'sales';
+  const a=computeAcc(R.cur),b=computeAcc(R.prev),colA=smCollected(R.cur),colB=smCollected(R.prev);
   const sales=S.sales.filter(inBranch);
-  let colT=0;sales.forEach(s=>payList(s).forEach(x=>{if((x.date||s.date)===T)colT+=toIQD(x.amount,payCur(x,s),x.rate||s.rate)}));
-  const bx=boxBal(),tq=BOXES.reduce((a,k)=>a+bx[k].IQD,0),tu=BOXES.reduce((a,k)=>a+bx[k].USD,0);
-  const supDue=S.purchases.filter(inBranch).reduce((a,p)=>a+Math.max(0,toIQD(num(p.total)-num(p.paid),p.currency,p.rate)),0);
+  /* chart buckets */
+  const bk=R.bk.map(k=>{const L=sales.filter(s=>(s.date||'')>=k.a&&(s.date||'')<=k.b),rev=L.reduce((x,s)=>x+saleIQD(s),0),cogs=L.reduce((x,s)=>x+saleCOGS(s),0);return {...k,sales:rev,profit:rev-cogs,count:L.length,now:T>=k.a&&T<=k.b}});
+  SMD={bk,met};
+  const vals=bk.map(x=>x[met]),mx=Math.max(1,...vals),mn=Math.min(0,...vals),span=(mx-mn)||1,avg=vals.reduce((x,v)=>x+v,0)/(vals.length||1);
+  const zero=(0-mn)*100/span;
+  const chart=`<div class="smCh" style="--z:${zero.toFixed(2)}%">${avg>0?`<div class="smAvg" style="bottom:${((avg-mn)*100/span).toFixed(2)}%"><span>${t('smAvgL')}</span></div>`:''}${bk.map((x,i)=>{const v=x[met],h=Math.abs(v)*100/span;return `<div class="smB${x.now?' now':''}${v<0?' neg':''}" data-i="${i}" tabindex="0"><i style="height:${v?Math.max(1.5,h).toFixed(2):0}%;${v<0?`top:${(100-zero).toFixed(2)}%`:`bottom:${zero.toFixed(2)}%`};--d:${(i*18)}ms"></i><span>${(bk.length>16&&i%2&&!x.now)?'':esc(x.l)}</span></div>`}).join('')}<div class="smTip" hidden></div></div>`;
+  /* sales mix by line type (invoice discount spread over its lines) */
+  const mix={};sales.filter(s=>inR(s.date,R.cur)).forEach(s=>{const L=s.lines||[],sub=L.reduce((x,l)=>x+num(l.price)*num(l.qty),0),k=sub>0?saleIQD(s)/toIQD(sub,s.currency,s.rate):1;L.forEach(l=>{const ty=l.type||(byId('items',l.itemId)||{}).type||'other',key=SM_MIX.some(m=>m[0]===ty)?ty:'other';mix[key]=(mix[key]||0)+toIQD(num(l.price)*num(l.qty),s.currency,s.rate)*k})});
+  const mixL=SM_MIX.map(([k,c])=>({k,c,v:Math.max(0,mix[k]||0)})).filter(x=>x.v>0.5),mixT=mixL.reduce((x,m)=>x+m.v,0);
+  const C=2*Math.PI*42;let off=0;
+  const donut=mixT?`<div class="smDo"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="bg"/>${mixL.map((m,i)=>{const len=m.v/mixT*C,gap=mixL.length>1?1.2:0,s=`<circle cx="50" cy="50" r="42" data-k="${m.k}" style="stroke:${m.c};stroke-dasharray:${Math.max(0,len-gap).toFixed(2)} ${C.toFixed(2)};stroke-dashoffset:${(-off).toFixed(2)};--d:${i*90}ms"/>`;off+=len;return s}).join('')}</svg>
+    <div class="smDc"><b data-def="${esc(fmtIQD(mixT))}">${fmtIQD(mixT)}</b><small data-def="${esc(t('smTotal'))}">${t('smTotal')}</small></div></div>
+    <div class="smLg">${mixL.map(m=>`<div class="smLi" data-k="${m.k}" data-v="${esc(fmtIQD(m.v))}" data-n="${esc(t('t_'+m.k))}"><i style="background:${m.c}"></i><span>${esc(t('t_'+m.k))}</span><b>${Math.round(m.v*100/mixT)}%</b></div>`).join('')}</div>`:`<p class="note">${t('smNoData')}</p>`;
+  /* best sellers */
+  const top={};sales.filter(s=>inR(s.date,R.cur)).forEach(s=>(s.lines||[]).forEach(l=>{if(l.type==='service'||l.fee)return;const n=(l.name||'—').trim(),o=top[n]||(top[n]={n,q:0,v:0,ty:l.type||'other'});o.q+=num(l.qty);o.v+=toIQD(num(l.price)*num(l.qty),s.currency,s.rate)}));
+  const topL=Object.values(top).sort((x,y)=>y.v-x.v).slice(0,5),topM=Math.max(1,...topL.map(x=>x.v));
+  const topH=topL.length?`<div class="smTop">${topL.map((x,i)=>`<div class="smTr" style="--i:${i}"><span class="smRk">${i+1}</span><span class="smTn"><b>${esc(x.n)}</b><small>${fmtN(x.q)} ${t('pieces')} · ${fmtIQD(x.v)}</small><span class="smTb"><i style="width:${(x.v*100/topM).toFixed(1)}%;background:${(SM_MIX.find(m=>m[0]===x.ty)||SM_MIX[4])[1]}"></i></span></span></div>`).join('')}</div>`:`<p class="note">${t('smNoData')}</p>`;
+  /* money */
+  const bx=boxBal(),bxL=BOXES.map(k=>({k,v:bx[k].IQD+bx[k].USD*rate(),u:bx[k].USD})),bxT=bxL.reduce((x,m)=>x+m.v,0),bxM=Math.max(1,...bxL.map(x=>Math.abs(x.v)));
+  const supDue=S.purchases.filter(inBranch).reduce((x,p)=>x+Math.max(0,toIQD(num(p.total)-num(p.paid),p.currency,p.rate)),0),rec=receivables(),sv=stockValue();
+  /* work */
   const oo=openOrders(),prep=oo.filter(s=>['preparing','postponed'].includes(s.status)),rdy=oo.filter(s=>['ready','shipped'].includes(s.status)),late=prep.filter(s=>s.dueDate&&s.dueDate<T).length;
-  const exT=new Set(S.exams.filter(e=>inBranch(e)&&e.date===T).map(e=>e.patientId||e.id)).size;
-  const M0=iso(new Date(y,mo,1)),newP=S.patients.filter(p=>inBranch(p)&&(tsIso(p.createdAt)||p.date||'')>=M0).length;
-  const alerts=lowStock().length+expiring().length,margin=m.revenue>0.5?Math.round(m.gross*100/m.revenue):null;
-  const tile=(l,v,s='',act='',cls='')=>`<div class="kpi smK${cls?' '+cls:''}"${act?` ${act} role="button" tabindex="0"`:''}><span>${l}</span><b>${v}</b>${s?`<small>${s}</small>`:''}</div>`;
-  const go=v=>`data-act="sumGo" data-id="${v}"`,red=v=>`<bdi style="color:${v<-0.5?'var(--bad)':'inherit'}">${fmtIQD(v)}</bdi>`;
-  /* last 14 days of sales, one bar per day */
-  const days=[];for(let i=13;i>=0;i--){const d=new Date(y,mo,dn-i),k=iso(d),L=sales.filter(s=>s.date===k);days.push({k,d:d.getDate(),v:L.reduce((a,s)=>a+saleIQD(s),0),n:L.length})}
-  const mx=Math.max(1,...days.map(x=>x.v)),tot14=days.reduce((a,x)=>a+x.v,0);
-  const chart=`<div class="smCh" role="img" aria-label="${t('smChart')}">${days.map(x=>`<div class="smB${x.k===T?' now':''}" tabindex="0" data-tip="${esc(x.k)} · ${esc(fmtIQD(x.v))} · ${x.n} ${esc(t('invoices'))}"><i style="height:${x.v>0?Math.max(3,Math.round(x.v*100/mx)):0}%"></i><span>${x.d}</span></div>`).join('')}</div>`;
-  /* per branch, when looking at all branches */
-  const bl=curBranch==='all'&&multi()?branchList():[];
-  const brT=bl.length>1?`<section class="panel" style="display:grid;gap:8px"><h3>🏬 ${t('smBranches')}</h3><div class="tw" style="border:0"><table><thead><tr><th>${t('branch')}</th><th>${t('salesMonth')}</th><th>${t('netMonth')}</th><th>${t('smBoxes')}</th></tr></thead><tbody>${bl.map(b=>{const f=x=>bid(x)===b.id,a=computeAcc(periodRange('month'),f),bb=boxBalF(f,w=>wBranch(w)===b.id),bt=BOXES.reduce((s,k)=>s+bb[k].IQD+bb[k].USD*rate(),0);return `<tr><td><b>${esc(b.name)}</b></td><td class="n">${fmtIQD(a.revenue)}</td><td class="n">${red(a.net)}</td><td class="n">${red(bt)}</td></tr>`}).join('')}</tbody></table></div></section>`:'';
-  const own=!gRole()||gRole()==='owner';
-  return `<div class="bar"><h2>📈 ${t('tab_summary')}${bTitle()}</h2><div class="seg">${own&&window.__gas&&window.__gas.me?`<button class="btn sm" data-act="sumWho">👥 ${t('smWho')}</button>`:''}<button class="btn sm ghost" data-act="sumGo" data-id="reports">${t('smFull')} ←</button></div></div>
-  <p class="note" style="margin:0">${t('smNote')} · <bdi dir="ltr">${esc(T)}</bdi> · ${t('todayRate')} <span class="ltr">${fmtN(rate())}</span></p>
-  <section class="smS"><h3>☀️ ${t('smToday')}</h3><div class="kpis">
-    ${tile(t('salesToday'),fmtIQD(td.revenue),`${td.count} ${t('invoices')}`,go('sales'))}
-    ${tile(t('smCollT'),fmtIQD(colT),t('smCollH'))}
-    ${tile(t('smExT'),fmtN(exT),t('smCust'),go('dash'))}
-    ${tile(t('smExpT'),fmtIQD(td.expenses),'',go('expenses'))}
-  </div></section>
-  <section class="smS"><h3>🗓 ${t('smMonth')}</h3><div class="kpis">
-    ${tile(t('salesMonth'),fmtIQD(m.revenue),`${m.count} ${t('invoices')} ${delta(m.revenue,lm.revenue)}`,go('reports'))}
-    ${tile(t('smGross'),red(m.gross),margin===null?t('afterCost'):`${t('smMargin')} ${margin}%`,go('reports'))}
-    ${tile(t('netMonth'),red(m.net),`${t('smAfterExp')} ${delta(m.net,lm.net)}`,go('reports'),m.net<-0.5?'bad':'hl')}
-    ${tile(t('smExpM'),fmtIQD(m.expenses),'',go('expenses'))}
-    ${tile(t('thisMonthPurch'),fmtIQD(m.purchases),'',go('purchases'))}
-    ${tile(t('smAvg'),m.count?fmtIQD(m.revenue/m.count):'—',`${fmtN(newP)} ${t('smNewP')}`)}
-  </div></section>
-  <section class="smS"><h3>💰 ${t('smMoney')}</h3><div class="kpis">
-    ${tile(t('smBoxes'),red(tq+tu*rate()),`${fmtIQD(tq)}${tu?` + $${fmtN(tu,2)}`:''}`,go('reports'))}
-    ${tile(t('receivables'),fmtIQD(receivables()),t('smRecH'),'data-act="openDebts"')}
-    ${tile(t('dueSuppliers'),fmtIQD(supDue),t('unpaid'),go('purchases'))}
-    ${tile(t('stockValue'),fmtIQD(stockValue()),usdEq(stockValue()),go('inventory'))}
-  </div></section>
-  <section class="smS"><h3>🛠 ${t('smWork')}</h3><div class="kpis">
-    ${tile(t('dbPrep'),fmtN(prep.length),late?`<bdi style="color:var(--bad)">⚠ ${late} ${t('smLate')}</bdi>`:t('smOnTime'),go('dash'))}
-    ${tile(t('dbReady'),fmtN(rdy.length),t('smWait'),go('dash'))}
-    ${tile(t('stockAlerts'),fmtN(alerts),alerts?t('smAlertsH'):'✓ '+t('smNoAl'),go('dash'),alerts?'warn':'')}
-  </div></section>
-  <section class="panel" style="display:grid;gap:8px"><div class="bar"><h3>📊 ${t('smChart')}</h3><span class="muted" style="font-size:.85rem">${t('smTotal')} <b>${fmtIQD(tot14)}</b></span></div>${chart}</section>
-  ${brT}`}
+  const exT=new Set(S.exams.filter(e=>inBranch(e)&&e.date===T).map(e=>e.patientId||e.id)).size,newP=S.patients.filter(p=>inBranch(p)&&inR(tsIso(p.createdAt)||p.date||'',R.cur)).length,alerts=lowStock().length+expiring().length;
+  /* branches */
+  const bl=curBranch==='all'&&multi()?branchList():[],brA=bl.map(x=>({b:x,a:computeAcc(R.cur,y=>bid(y)===x.id)})),brM=Math.max(1,...brA.map(x=>x.a.revenue));
+  const brH=bl.length>1?`<section class="smG smC" style="--i:9"><div class="smH"><h3>🏬 ${t('smBranches')}</h3></div><div class="smBr">${brA.map(({b,a:x},i)=>`<div class="smBi"><div class="smBn"><b>${esc(b.name)}</b><span>${fmtIQD(x.revenue)}</span></div><span class="smTb big"><i style="width:${(x.revenue*100/brM).toFixed(1)}%;background:${SM_MIX[i%5][1]}"></i></span><small>${t('smNet')}: <bdi style="color:${x.net<-0.5?'var(--bad)':'inherit'}">${fmtIQD(x.net)}</bdi> · ${x.count} ${t('invoices')}</small></div>`).join('')}</div></section>`:'';
+  const own=!gRole()||gRole()==='owner',go=v=>`data-act="sumGo" data-id="${v}"`;
+  const sp=k=>smSpark(bk.map(x=>x[k]));
+  const hero=(i,ic,l,v,cu,dl,sub,spark,act,cls='')=>`<div class="smG smK ${cls}${spark?' sp':''}" style="--i:${i}" ${act} role="button" tabindex="0"><div class="smKt"><span class="smIc">${ic}</span><span>${l}</span>${dl}</div><b data-cu="${cu}" data-f="${typeof v==='string'?'iqd':'n'}">${typeof v==='string'?v:fmtN(v)}</b><small>${sub}</small>${spark}</div>`;
+  const pill=(i,ic,n,l,act,cls='')=>`<div class="smG smPl ${cls}" style="--i:${i}" ${act} role="button" tabindex="0"><span class="smIc">${ic}</span><b data-cu="${n}" data-f="n">${fmtN(n)}</b><span>${l}</span></div>`;
+  return `<div class="smx${UI.smAnimKey===P+'|'+met?' still':''}" data-k="${P}|${met}">
+  <div class="smTopBar"><div><h2>📊 ${t('tab_summary')}${bTitle()}</h2><p class="smSub">${t('smP_'+P)} · <bdi dir="ltr">${esc(R.cur[0]===R.cur[1]?R.cur[0]:R.cur[0]+' → '+R.cur[1])}</bdi> · ${t('smVsPrev')}</p></div>
+    <div class="smAct">${own&&window.__gas&&window.__gas.me?`<button class="smBtn" data-act="sumWho">👥 ${t('smWho')}</button>`:''}<button class="smBtn" data-act="sumGo" data-id="reports">${t('smFull')} ←</button></div></div>
+  <div class="smSeg" role="group">${SM_P.map(k=>`<button type="button" data-smp="${k}" aria-pressed="${P===k}">${t('smP_'+k)}</button>`).join('')}</div>
+  <div class="smHero">
+    ${hero(0,'💵',t('smSales'),fmtIQD(a.revenue),a.revenue,smDelta(a.revenue,b.revenue),`${a.count} ${t('invoices')}${a.count?' · '+t('smAvg')+' '+fmtIQD(a.revenue/a.count):''}`,sp('sales'),go('sales'))}
+    ${hero(1,'📈',t('smNet'),fmtIQD(a.net),a.net,smDelta(a.net,b.net),`${t('smGross')} ${fmtIQD(a.gross)}${a.revenue>0.5?' · '+t('smMargin')+' '+Math.round(a.gross*100/a.revenue)+'%':''}`,sp('profit'),go('reports'),a.net<-0.5?'neg':'hl')}
+    ${hero(2,'🪙',t('smColl'),fmtIQD(colA),colA,smDelta(colA,colB),t('smCollH'),'',go('sales'))}
+    ${hero(3,'🧾',t('smExp'),fmtIQD(a.expenses),a.expenses,smDelta(a.expenses,b.expenses,true),`${t('smPurch')} ${fmtIQD(a.purchases)}`,'',go('expenses'))}
+  </div>
+  <div class="smGrid">
+    <section class="smG smC smWide" style="--i:4"><div class="smH"><h3>${t('smTrend')}</h3><div class="smSeg sm">${['sales','profit','count'].map(k=>`<button type="button" data-smm="${k}" aria-pressed="${met===k}">${t('smM_'+k)}</button>`).join('')}</div></div>${chart}</section>
+    <section class="smG smC" style="--i:5"><div class="smH"><h3>${t('smMix')}</h3></div><div class="smMix">${donut}</div></section>
+    <section class="smG smC" style="--i:6"><div class="smH"><h3>💰 ${t('smMoney')}</h3><b class="smBig" data-cu="${bxT}" data-f="iqd">${fmtIQD(bxT)}</b></div>
+      <div class="smBx">${bxL.map(x=>`<div class="smBxR" ${go('reports')}><span>${esc(t('bx_'+x.k))}</span><span class="smTb"><i style="width:${(Math.abs(x.v)*100/bxM).toFixed(1)}%;${x.v<0?'background:var(--bad)':''}"></i></span><b>${fmtIQD(x.v)}</b></div>`).join('')}</div>
+      <div class="smMo"><div data-act="openDebts" role="button" tabindex="0"><span>${t('receivables')}</span><b>${fmtIQD(rec)}</b></div><div ${go('purchases')} role="button" tabindex="0"><span>${t('dueSuppliers')}</span><b>${fmtIQD(supDue)}</b></div><div ${go('inventory')} role="button" tabindex="0"><span>${t('stockValue')}</span><b>${fmtIQD(sv)}</b></div></div></section>
+    <section class="smG smC${brH?'':' smWide'}" style="--i:7"><div class="smH"><h3>🏆 ${t('smTopT')}</h3></div>${topH}</section>
+    ${brH}
+  </div>
+  <div class="smPills">
+    ${pill(8,'🛠',prep.length,t('dbPrep'),go('dash'))}
+    ${pill(8,'⏰',late,t('smLateL'),go('dash'),late?'bad':'')}
+    ${pill(8,'✅',rdy.length,t('dbReady'),go('dash'),'ok')}
+    ${pill(8,'👁',exT,t('smExT'),go('dash'))}
+    ${pill(8,'🙋',newP,t('smNewP'),go('patients'))}
+    ${pill(8,'📦',alerts,t('stockAlerts'),go('dash'),alerts?'warn':'')}
+  </div>
+  </div>`}
+/* after render: count-up (only when the page or period is first shown), chart tooltip, donut hover, period and metric buttons */
+function smMount(){const root=$('#app .smx');if(!root)return;const key=root.dataset.k,anim=UI.smAnimKey!==key&&!matchMedia('(prefers-reduced-motion: reduce)').matches;const cu=anim&&UI.smAnimP!==key.split('|')[0];UI.smAnimKey=key;UI.smAnimP=key.split('|')[0];
+  if(anim)root.classList.remove('still');if(cu){root.querySelectorAll('[data-cu]').forEach(el=>{const v=num(el.dataset.cu),f=el.dataset.f,t0=performance.now(),D=900;const fm=x=>f==='iqd'?fmtIQD(Math.round(x)):fmtN(Math.round(x));
+    const st=n=>{const p=Math.max(0,Math.min(1,(n-t0)/D)),e=1-Math.pow(1-p,3);el.textContent=fm(v*e);if(p<1&&el.isConnected)requestAnimationFrame(st);else el.textContent=fm(v)};requestAnimationFrame(st)})}
+  root.addEventListener('click',e=>{const p=e.target.closest('[data-smp]');if(p){UI.smP=p.dataset.smp;render();return}const m=e.target.closest('[data-smm]');if(m){UI.smM=m.dataset.smm;render();return}});
+  const ch=root.querySelector('.smCh'),tip=ch&&ch.querySelector('.smTip');
+  if(ch&&SMD){const show=bar=>{ch.querySelectorAll('.smB.on').forEach(x=>x.classList.remove('on'));if(!bar){tip.hidden=true;return}bar.classList.add('on');const x=SMD.bk[+bar.dataset.i];
+      tip.innerHTML=`<b>${esc(x.t)}</b><div><span>${t('smM_sales')}</span><b>${fmtIQD(x.sales)}</b></div><div><span>${t('smM_profit')}</span><b style="color:${x.profit<0?'var(--bad)':'inherit'}">${fmtIQD(x.profit)}</b></div><div><span>${t('smM_count')}</span><b>${fmtN(x.count)}</b></div>`;tip.dir=document.documentElement.dir||'rtl';tip.hidden=false;
+      const cr=ch.getBoundingClientRect(),br=bar.getBoundingClientRect(),tw=tip.offsetWidth;let l=br.left-cr.left+br.width/2-tw/2;l=Math.max(0,Math.min(cr.width-tw,l));tip.style.left=l+'px'};
+    ch.addEventListener('pointermove',e=>show(e.target.closest('.smB')));ch.addEventListener('pointerdown',e=>show(e.target.closest('.smB')));ch.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')show(null)});
+    ch.addEventListener('focusin',e=>show(e.target.closest('.smB')));ch.addEventListener('focusout',()=>show(null))}
+  const dn=root.querySelector('.smMix');if(dn){const c=dn.querySelector('.smDc');const hi=k=>{dn.classList.toggle('hov',!!k);dn.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('on',x.dataset.k===k));const li=k&&dn.querySelector(`.smLi[data-k="${k}"]`),b=c&&c.querySelector('b'),s=c&&c.querySelector('small');if(!b)return;b.textContent=li?li.dataset.v:b.dataset.def;s.textContent=li?li.dataset.n:s.dataset.def};
+    dn.addEventListener('pointerover',e=>{const x=e.target.closest('[data-k]');hi(x?x.dataset.k:null)});dn.addEventListener('pointerleave',()=>hi(null))}
+  root.querySelectorAll('[role=button][data-act]').forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();x.click()}}))}
 /* owner: who else sees the summary (stored in the main settings; until set, accounts named مهيمن) */
 function sumWhoForm(){loadPeople().then(()=>{const L=(SET.main||{}).sumUsers,P=people().filter(p=>p.role!=='owner'&&p.role!=='admin'&&p.role!=='doctor');
   const on=p=>Array.isArray(L)?L.includes(p.username):SUM_RX.test((p.name||'')+' '+p.username);
   openModal('👥 '+t('smWho'),`<p class="note">${t('smWhoH')}</p>${P.length?`<div class="list">${P.map(p=>`<label class="row" style="cursor:pointer"><span style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="su" value="${esc(p.username)}" ${on(p)?'checked':''} style="width:auto;margin:0"> <b>${esc(p.name||p.username)}</b> <span class="muted ltr">(${esc(p.username)})</span></span><span class="chip">${t('r_'+({staff:'user',viewer:'user'}[p.role]||p.role))}</span></label>`).join('')}</div>`:`<p class="note">—</p>`}`,
   {onSubmit:async f=>{const v=[...f.querySelectorAll('[name=su]:checked')].map(x=>x.value);const o={...(SET.main||{}),sumUsers:v,updatedAt:Date.now()};delete o.rate;delete o.rateDate;try{await db.doc('settings/main').set(o);SET.main=o;toast(t('smSaved'))}catch(e){toast(errMsg(e));return false}}})})}
-Object.assign(D,{tab_summary:['الملخص','Summary'],smNote:['ملخص سريع لأهم الأرقام','Quick look at the key numbers'],smToday:['اليوم','Today'],smMonth:['هذا الشهر','This month'],smMoney:['الفلوس','Money'],smWork:['الشغل','Work in progress'],
- smCollT:['المقبوض اليوم','Collected today'],smCollH:['كل الدفعات المستلمة اليوم','All payments received today'],smExT:['فحوصات اليوم','Exams today'],smCust:['زبون','customers'],smExpT:['مصاريف اليوم','Expenses today'],
- smVsLast:['عن الشهر الماضي','vs last month'],smGross:['الربح الإجمالي','Gross profit'],smMargin:['هامش الربح','Margin'],smAfterExp:['بعد المصاريف','after expenses'],smExpM:['مصاريف الشهر','Expenses this month'],smAvg:['معدل الفاتورة','Average invoice'],smNewP:['زبون جديد','new customers'],
- smBoxes:['مجموع الصناديق','All cash boxes'],smRecH:['ديون الزبائن ←','owed by customers ←'],smLate:['متأخرة','late'],smOnTime:['لا يوجد تأخير','none late'],smWait:['تنتظر التسليم','waiting for pickup'],smAlertsH:['مواد قليلة أو قرب انتهاء','low or expiring items'],
- smChart:['المبيعات آخر 14 يوم','Sales, last 14 days'],smTotal:['المجموع','Total'],smBranches:['الفروع هذا الشهر','Branches this month'],smFull:['التقارير الكاملة','Full reports'],smNoAl:['لا يوجد','none'],smSaved:['حُفظ · يتحدّث عندهم خلال ثوانٍ','Saved · updates for them in a few seconds'],
- smWho:['من يرى الملخص','Who sees the summary'],smWhoH:['المالك يرى الملخص دائماً. اختر من يراه أيضاً من الحسابات:','The owner always sees the summary. Pick who else sees it:']});
+Object.assign(D,{tab_summary:['الملخص','Summary'],smP_today:['اليوم','Today'],smP_w7:['آخر 7 أيام','Last 7 days'],smP_month:['هذا الشهر','This month'],smP_last:['الشهر الماضي','Last month'],smP_year:['هذه السنة','This year'],
+ smVsPrev:['النسب مقارنة بالفترة السابقة','% vs the previous period'],smSales:['المبيعات','Sales'],smNet:['صافي الربح','Net profit'],smGross:['الإجمالي','Gross'],smMargin:['الهامش','margin'],smAvg:['المعدل','avg'],
+ smColl:['المقبوض','Collected'],smCollH:['كل الدفعات المستلمة بالفترة','All payments received in the period'],smExp:['المصاريف','Expenses'],smPurch:['المشتريات','Purchases'],
+ smTrend:['حركة المبيعات','Sales trend'],smM_sales:['المبيعات','Sales'],smM_profit:['الربح','Profit'],smM_count:['الفواتير','Invoices'],smAvgL:['المعدل','avg'],
+ smMix:['توزيع المبيعات','Sales mix'],smTotal:['المجموع','Total'],smNoData:['لا توجد مبيعات بهذه الفترة','No sales in this period'],smMoney:['الصناديق الآن','Cash boxes now'],smTopT:['الأكثر مبيعاً','Best sellers'],
+ smLateL:['نظارات متأخرة','Late orders'],smExT:['فحوصات اليوم','Exams today'],smNewP:['زبائن جدد','New customers'],smBranches:['مقارنة الفروع','Branches compared'],smFull:['التقارير الكاملة','Full reports'],
+ smSaved:['حُفظ · يتحدّث عندهم خلال ثوانٍ','Saved · updates for them in a few seconds'],smWho:['من يرى الملخص','Who sees the summary'],smWhoH:['المالك يرى الملخص دائماً. اختر من يراه أيضاً من الحسابات:','The owner always sees the summary. Pick who else sees it:']});
 /* ================= DASHBOARD ================= */
 function vDash(){
   const td=computeAcc(periodRange('today')),m=computeAcc(periodRange('month'));
